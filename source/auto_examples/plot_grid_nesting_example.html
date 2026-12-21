@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Guide and example on how to use nested grids with DataTrees &#8212; PyDDA 2.5.0 documentation</title>
+    <title>Guide and example on how to use nested grids with DataTrees &#8212; PyDDA 2.7.0 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
@@ -39,12 +39,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=3c4615cf"></script>
+    <script src="../../_static/documentation_options.js?v=dfec817d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.5.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -126,7 +126,7 @@
   
   
   
-    <p class="title logo__title">PyDDA 2.5.0 documentation</p>
+    <p class="title logo__title">PyDDA 2.7.0 documentation</p>
   
 </a></div>
     
@@ -537,7 +537,7 @@ Plot the coarse grid output and finer grid output
 ##     JJ Helmus and SM Collis, JORS 2016, doi: 10.5334/jors.119
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Welcome to PyDDA 2.5.0
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Welcome to PyDDA 2.7.0
 If you are using PyDDA in your publications, please cite:
 Jackson et al. (2020) Journal of Open Research Science
 Detecting Jax...
@@ -552,10 +552,10 @@ No module named 'tensorflow'
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Calculating weights for radars 0 and 1
 Calculating weights for radars 1 and 0
+Calculating weights for models...
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Calculating weights for models...
-Starting solver 
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Starting solver 
 rmsVR = 16.213679825765688
 Total points: 412470
 The max of w_init is 0.0
@@ -568,6 +568,16 @@ The max of w_init is 0.0
       0|4115.2916|   0.0000|   0.0000|   0.0000|   0.0000|11243.5276|   0.0000|   0.0000
 </pre></div>
 </div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The gradient of the cost functions is 0.18510953113545145
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Nfeval | Jvel    | Jmass   | Jsmooth |   Jbg   | Jvort   | Jmodel  | Jpoint  | Max w  
+     10| 156.0050|  45.5946|   0.0133|   0.0000|   0.0000| 436.1589|   0.0000|  39.2553
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Max change in w: 34.193
+</pre></div>
+</div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">KeyboardInterrupt</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">68</span>
@@ -576,165 +586,72 @@ The max of w_init is 0.0
 <span class="g g-Whitespace">     </span><span class="mi">66</span><span class="sd"> """</span>
 <span class="g g-Whitespace">     </span><span class="mi">67</span> 
 <span class="ne">---&gt; </span><span class="mi">68</span> <span class="n">grid_tree</span> <span class="o">=</span> <span class="n">pydda</span><span class="o">.</span><span class="n">retrieval</span><span class="o">.</span><span class="n">get_dd_wind_field_nested</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">69</span><span class="w"> </span>
-<span class="g g-Whitespace">     </span><span class="mi">70</span><span class="w"> </span><span class="sd">"""</span>
-<span class="g g-Whitespace">     </span><span class="mi">71</span><span class="sd"> Plot the coarse grid output and finer grid output</span>
+<span class="g g-Whitespace">     </span><span class="mi">69</span> 
+<span class="g g-Whitespace">     </span><span class="mi">70</span> <span class="s2">"""</span>
+<span class="g g-Whitespace">     </span><span class="mi">71</span><span class="s2"> Plot the coarse grid output and finer grid output</span>
 
 <span class="nn">File ~/work/PyDDA/PyDDA/pydda/retrieval/nesting.py:56,</span> in <span class="ni">get_dd_wind_field_nested</span><span class="nt">(grid_tree, **kwargs)</span>
-<span class="g g-Whitespace">     </span><span class="mi">54</span><span class="sd"> elif len(grid_list) &gt; 0:</span>
-<span class="g g-Whitespace">     </span><span class="mi">55</span><span class="sd">     my_kwargs = tree_attrs</span>
-<span class="ne">---&gt; </span><span class="mi">56</span><span class="sd">     output_grids, output_parameters = get_dd_wind_field(grid_list, **my_kwargs)</span>
-<span class="g g-Whitespace">     </span><span class="mi">57</span><span class="sd">     output_parameters = output_parameters.__dict__</span>
-<span class="g g-Whitespace">     </span><span class="mi">58</span><span class="sd">     if in_parent is True:</span>
+<span class="g g-Whitespace">     </span><span class="mi">54</span><span class="s2"> elif len(grid_list) &gt; 0:</span>
+<span class="g g-Whitespace">     </span><span class="mi">55</span><span class="s2">     my_kwargs = tree_attrs</span>
+<span class="ne">---&gt; </span><span class="mi">56</span><span class="s2">     output_grids, output_parameters = get_dd_wind_field(grid_list, **my_kwargs)</span>
+<span class="g g-Whitespace">     </span><span class="mi">57</span><span class="s2">     output_parameters = output_parameters.__dict__</span>
+<span class="g g-Whitespace">     </span><span class="mi">58</span><span class="s2">     if in_parent is True:</span>
 
-<span class="nn">File ~/work/PyDDA/PyDDA/pydda/retrieval/wind_retrieve.py:1745,</span> in <span class="ni">get_dd_wind_field</span><span class="nt">(Grids, u_init, v_init, w_init, engine, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1738</span><span class="sd">     w_init = new_grids[0]["w"].values.squeeze()</span>
-<span class="g g-Whitespace">   </span><span class="mi">1740</span><span class="sd"> if (</span>
-<span class="g g-Whitespace">   </span><span class="mi">1741</span><span class="sd">     engine.lower() == "scipy"</span>
-<span class="g g-Whitespace">   </span><span class="mi">1742</span><span class="sd">     or engine.lower() == "jax"</span>
-<span class="g g-Whitespace">   </span><span class="mi">1743</span><span class="sd">     or engine.lower() == "auglag"</span>
-<span class="g g-Whitespace">   </span><span class="mi">1744</span><span class="sd"> ):</span>
-<span class="ne">-&gt; </span><span class="mi">1745</span><span class="sd">     return _get_dd_wind_field_scipy(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1746</span><span class="sd">         new_grids, u_init, v_init, w_init, engine, **kwargs</span>
-<span class="g g-Whitespace">   </span><span class="mi">1747</span><span class="sd">     )</span>
-<span class="g g-Whitespace">   </span><span class="mi">1748</span><span class="sd"> elif engine.lower() == "tensorflow":</span>
-<span class="g g-Whitespace">   </span><span class="mi">1749</span><span class="sd">     if kwargs.get("Cterrain", 0.0) &gt; 0:</span>
+<span class="nn">File ~/work/PyDDA/PyDDA/pydda/retrieval/wind_retrieve.py:1788,</span> in <span class="ni">get_dd_wind_field</span><span class="nt">(Grids, u_init, v_init, w_init, engine, **kwargs)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1781</span><span class="s2">     w_init = new_grids[0]["w"].values.squeeze()</span>
+<span class="g g-Whitespace">   </span><span class="mi">1783</span><span class="s2"> if (</span>
+<span class="g g-Whitespace">   </span><span class="mi">1784</span><span class="s2">     engine.lower() == "scipy"</span>
+<span class="g g-Whitespace">   </span><span class="mi">1785</span><span class="s2">     or engine.lower() == "jax"</span>
+<span class="g g-Whitespace">   </span><span class="mi">1786</span><span class="s2">     or engine.lower() == "auglag"</span>
+<span class="g g-Whitespace">   </span><span class="mi">1787</span><span class="s2"> ):</span>
+<span class="ne">-&gt; </span><span class="mi">1788</span><span class="s2">     return _get_dd_wind_field_scipy(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1789</span><span class="s2">         new_grids, u_init, v_init, w_init, engine, **kwargs</span>
+<span class="g g-Whitespace">   </span><span class="mi">1790</span><span class="s2">     )</span>
+<span class="g g-Whitespace">   </span><span class="mi">1791</span><span class="s2"> elif engine.lower() == "tensorflow":</span>
+<span class="g g-Whitespace">   </span><span class="mi">1792</span><span class="s2">     if kwargs.get("Cterrain", 0.0) &gt; 0:</span>
 
-<span class="nn">File ~/work/PyDDA/PyDDA/pydda/retrieval/wind_retrieve.py:788,</span> in <span class="ni">_get_dd_wind_field_scipy</span><span class="nt">(Grids, u_init, v_init, w_init, engine, points, vel_name, refl_field, u_back, v_back, z_back, frz, Co, Cm, Cx, Cy, Cz, Cb, Cv, Cmod, Cpoint, Cterrain, terrain, Cvad, cvtol, gtol, Jveltol, Ut, Vt, low_pass_filter, mask_outside_opt, weights_obs, weights_model, weights_bg, max_iterations, mask_w_outside_opt, filter_type, filter_window, filter_order, leise_nstep, min_bca, max_bca, upper_bc, lower_bc, above, model_fields, output_cost_functions, roi, wind_tol, tolerance, const_boundary_cond, max_wind_mag, parallel)</span>
-<span class="g g-Whitespace">    </span><span class="mi">786</span><span class="sd"> parameters.print_out = False</span>
-<span class="g g-Whitespace">    </span><span class="mi">787</span><span class="sd"> if engine.lower() == "scipy":</span>
-<span class="ne">--&gt; </span><span class="mi">788</span><span class="sd">     winds = fmin_l_bfgs_b(</span>
-<span class="g g-Whitespace">    </span><span class="mi">789</span><span class="sd">         J_and_grad,</span>
-<span class="g g-Whitespace">    </span><span class="mi">790</span><span class="sd">         winds,</span>
-<span class="g g-Whitespace">    </span><span class="mi">791</span><span class="sd">         args=(parameters,),</span>
-<span class="g g-Whitespace">    </span><span class="mi">792</span><span class="sd">         maxiter=max_iterations,</span>
-<span class="g g-Whitespace">    </span><span class="mi">793</span><span class="sd">         pgtol=tolerance,</span>
-<span class="g g-Whitespace">    </span><span class="mi">794</span><span class="sd">         bounds=bounds,</span>
-<span class="g g-Whitespace">    </span><span class="mi">795</span><span class="sd">         callback=_vert_velocity_callback,</span>
-<span class="g g-Whitespace">    </span><span class="mi">796</span><span class="sd">     )</span>
-<span class="g g-Whitespace">    </span><span class="mi">797</span><span class="sd"> else:</span>
-<span class="g g-Whitespace">    </span><span class="mi">799</span><span class="sd">     def loss_and_gradient(x):</span>
+<span class="nn">File ~/work/PyDDA/PyDDA/pydda/retrieval/wind_retrieve.py:835,</span> in <span class="ni">_get_dd_wind_field_scipy</span><span class="nt">(Grids, u_init, v_init, w_init, engine, points, vel_name, refl_field, u_back, v_back, z_back, frz, Co, Cm, Cx, Cy, Cz, Cb, Cv, Cmod, Cpoint, Cterrain, terrain, Cvad, cvtol, gtol, Jveltol, Ut, Vt, low_pass_filter, mask_outside_opt, weights_obs, weights_model, weights_bg, max_iterations, mask_w_outside_opt, filter_type, filter_window, filter_order, leise_nstep, min_bca, max_bca, upper_bc, lower_bc, above, model_fields, output_cost_functions, roi, wind_tol, tolerance, const_boundary_cond, max_wind_mag, parallel)</span>
+<span class="g g-Whitespace">    </span><span class="mi">833</span><span class="s2"> parameters.print_out = False</span>
+<span class="g g-Whitespace">    </span><span class="mi">834</span><span class="s2"> if engine.lower() == "scipy":</span>
+<span class="ne">--&gt; </span><span class="mi">835</span><span class="s2">     winds = fmin_l_bfgs_b(</span>
+<span class="g g-Whitespace">    </span><span class="mi">836</span><span class="s2">         J_and_grad,</span>
+<span class="g g-Whitespace">    </span><span class="mi">837</span><span class="s2">         winds,</span>
+<span class="g g-Whitespace">    </span><span class="mi">838</span><span class="s2">         args=(parameters,),</span>
+<span class="g g-Whitespace">    </span><span class="mi">839</span><span class="s2">         maxiter=max_iterations,</span>
+<span class="g g-Whitespace">    </span><span class="mi">840</span><span class="s2">         pgtol=tolerance,</span>
+<span class="g g-Whitespace">    </span><span class="mi">841</span><span class="s2">         bounds=bounds,</span>
+<span class="g g-Whitespace">    </span><span class="mi">842</span><span class="s2">         callback=_vert_velocity_callback,</span>
+<span class="g g-Whitespace">    </span><span class="mi">843</span><span class="s2">     )</span>
+<span class="g g-Whitespace">    </span><span class="mi">844</span><span class="s2"> else:</span>
+<span class="g g-Whitespace">    </span><span class="mi">845</span><span class="s2">     loss_and_gradient, jax_data = _make_jax_loss_and_gradient(parameters)</span>
 
 <span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_lbfgsb_py.py:259,</span> in <span class="ni">fmin_l_bfgs_b</span><span class="nt">(func, x0, fprime, args, approx_grad, bounds, m, factr, pgtol, epsilon, maxfun, maxiter, callback, maxls)</span>
-<span class="g g-Whitespace">    </span><span class="mi">249</span><span class="sd"> callback = _wrap_callback(callback)</span>
-<span class="g g-Whitespace">    </span><span class="mi">250</span><span class="sd"> opts = {'maxcor': m,</span>
-<span class="g g-Whitespace">    </span><span class="mi">251</span><span class="sd">         'ftol': factr * np.finfo(float).eps,</span>
-<span class="g g-Whitespace">    </span><span class="mi">252</span><span class="sd">         'gtol': pgtol,</span>
-<span class="sd">   (...)    256         'callback': callback,</span>
-<span class="g g-Whitespace">    </span><span class="mi">257</span><span class="sd">         'maxls': maxls}</span>
-<span class="ne">--&gt; </span><span class="mi">259</span><span class="sd"> res = _minimize_lbfgsb(fun, x0, args=args, jac=jac, bounds=bounds,</span>
-<span class="g g-Whitespace">    </span><span class="mi">260</span><span class="sd">                        **opts)</span>
-<span class="g g-Whitespace">    </span><span class="mi">261</span><span class="sd"> d = {'grad': res['jac'],</span>
-<span class="g g-Whitespace">    </span><span class="mi">262</span><span class="sd">      'task': res['message'],</span>
-<span class="g g-Whitespace">    </span><span class="mi">263</span><span class="sd">      'funcalls': res['nfev'],</span>
-<span class="g g-Whitespace">    </span><span class="mi">264</span><span class="sd">      'nit': res['nit'],</span>
-<span class="g g-Whitespace">    </span><span class="mi">265</span><span class="sd">      'warnflag': res['status']}</span>
-<span class="g g-Whitespace">    </span><span class="mi">266</span><span class="sd"> f = res['fun']</span>
+<span class="g g-Whitespace">    </span><span class="mi">249</span><span class="s2"> callback = _wrap_callback(callback)</span>
+<span class="g g-Whitespace">    </span><span class="mi">250</span><span class="s2"> opts = {'maxcor': m,</span>
+<span class="g g-Whitespace">    </span><span class="mi">251</span><span class="s2">         'ftol': factr * np.finfo(float).eps,</span>
+<span class="g g-Whitespace">    </span><span class="mi">252</span><span class="s2">         'gtol': pgtol,</span>
+<span class="s2">   (...)    256         'callback': callback,</span>
+<span class="g g-Whitespace">    </span><span class="mi">257</span><span class="s2">         'maxls': maxls}</span>
+<span class="ne">--&gt; </span><span class="mi">259</span><span class="s2"> res = _minimize_lbfgsb(fun, x0, args=args, jac=jac, bounds=bounds,</span>
+<span class="g g-Whitespace">    </span><span class="mi">260</span><span class="s2">                        **opts)</span>
+<span class="g g-Whitespace">    </span><span class="mi">261</span><span class="s2"> d = {'grad': res['jac'],</span>
+<span class="g g-Whitespace">    </span><span class="mi">262</span><span class="s2">      'task': res['message'],</span>
+<span class="g g-Whitespace">    </span><span class="mi">263</span><span class="s2">      'funcalls': res['nfev'],</span>
+<span class="g g-Whitespace">    </span><span class="mi">264</span><span class="s2">      'nit': res['nit'],</span>
+<span class="g g-Whitespace">    </span><span class="mi">265</span><span class="s2">      'warnflag': res['status']}</span>
+<span class="g g-Whitespace">    </span><span class="mi">266</span><span class="s2"> f = res['fun']</span>
 
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_lbfgsb_py.py:420,</span> in <span class="ni">_minimize_lbfgsb</span><span class="nt">(fun, x0, args, jac, bounds, maxcor, ftol, gtol, eps, maxfun, maxiter, callback, maxls, finite_diff_rel_step, workers, **unknown_options)</span>
-<span class="g g-Whitespace">    </span><span class="mi">412</span><span class="sd"> _lbfgsb.setulb(m, x, low_bnd, upper_bnd, nbd, f, g, factr, pgtol, wa,</span>
-<span class="g g-Whitespace">    </span><span class="mi">413</span><span class="sd">                iwa, task, lsave, isave, dsave, maxls, ln_task)</span>
-<span class="g g-Whitespace">    </span><span class="mi">415</span><span class="sd"> if task[0] == 3:</span>
-<span class="g g-Whitespace">    </span><span class="mi">416</span><span class="sd">     # The minimization routine wants f and g at the current x.</span>
-<span class="g g-Whitespace">    </span><span class="mi">417</span><span class="sd">     # Note that interruptions due to maxfun are postponed</span>
-<span class="g g-Whitespace">    </span><span class="mi">418</span><span class="sd">     # until the completion of the current minimization iteration.</span>
-<span class="g g-Whitespace">    </span><span class="mi">419</span><span class="sd">     # Overwrite f and g:</span>
-<span class="ne">--&gt; </span><span class="mi">420</span><span class="sd">     f, g = func_and_grad(x)</span>
-<span class="g g-Whitespace">    </span><span class="mi">421</span><span class="sd"> elif task[0] == 1:</span>
-<span class="g g-Whitespace">    </span><span class="mi">422</span><span class="sd">     # new iteration</span>
-<span class="g g-Whitespace">    </span><span class="mi">423</span><span class="sd">     n_iterations += 1</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py:412,</span> in <span class="ni">ScalarFunction.fun_and_grad</span><span class="nt">(self, x)</span>
-<span class="g g-Whitespace">    </span><span class="mi">410</span><span class="sd"> if not np.array_equal(x, self.x):</span>
-<span class="g g-Whitespace">    </span><span class="mi">411</span><span class="sd">     self._update_x(x)</span>
-<span class="ne">--&gt; </span><span class="mi">412</span><span class="sd"> self._update_fun()</span>
-<span class="g g-Whitespace">    </span><span class="mi">413</span><span class="sd"> self._update_grad()</span>
-<span class="g g-Whitespace">    </span><span class="mi">414</span><span class="sd"> return self.f, self.g</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py:362,</span> in <span class="ni">ScalarFunction._update_fun</span><span class="nt">(self)</span>
-<span class="g g-Whitespace">    </span><span class="mi">360</span><span class="sd"> def _update_fun(self):</span>
-<span class="g g-Whitespace">    </span><span class="mi">361</span><span class="sd">     if not self.f_updated:</span>
-<span class="ne">--&gt; </span><span class="mi">362</span><span class="sd">         fx = self._wrapped_fun(self.x)</span>
-<span class="g g-Whitespace">    </span><span class="mi">363</span><span class="sd">         self._nfev += 1</span>
-<span class="g g-Whitespace">    </span><span class="mi">364</span><span class="sd">         if fx &lt; self._lowest_f:</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/_lib/_util.py:544,</span> in <span class="ni">_ScalarFunctionWrapper.__call__</span><span class="nt">(self, x)</span>
-<span class="g g-Whitespace">    </span><span class="mi">541</span><span class="sd"> def __call__(self, x):</span>
-<span class="g g-Whitespace">    </span><span class="mi">542</span><span class="sd">     # Send a copy because the user may overwrite it.</span>
-<span class="g g-Whitespace">    </span><span class="mi">543</span><span class="sd">     # The user of this class might want `x` to remain unchanged.</span>
-<span class="ne">--&gt; </span><span class="mi">544</span><span class="sd">     fx = self.f(np.copy(x), *self.args)</span>
-<span class="g g-Whitespace">    </span><span class="mi">545</span><span class="sd">     self.nfev += 1</span>
-<span class="g g-Whitespace">    </span><span class="mi">547</span><span class="sd">     # Make sure the function returns a true scalar</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_optimize.py:80,</span> in <span class="ni">MemoizeJac.__call__</span><span class="nt">(self, x, *args)</span>
-<span class="g g-Whitespace">     </span><span class="mi">78</span><span class="sd"> def __call__(self, x, *args):</span>
-<span class="g g-Whitespace">     </span><span class="mi">79</span><span class="sd">     """</span> <span class="n">returns</span> <span class="n">the</span> <span class="n">function</span> <span class="n">value</span> <span class="s2">"""</span>
-<span class="ne">---&gt; </span><span class="mi">80</span><span class="s2">     self._compute_if_needed(x, *args)</span>
-<span class="g g-Whitespace">     </span><span class="mi">81</span><span class="s2">     return self._value</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_optimize.py:74,</span> in <span class="ni">MemoizeJac._compute_if_needed</span><span class="nt">(self, x, *args)</span>
-<span class="g g-Whitespace">     </span><span class="mi">72</span><span class="s2"> if not np.all(x == self.x) or self._value is None or self.jac is None:</span>
-<span class="g g-Whitespace">     </span><span class="mi">73</span><span class="s2">     self.x = np.asarray(x).copy()</span>
-<span class="ne">---&gt; </span><span class="mi">74</span><span class="s2">     fg = self.fun(x, *args)</span>
-<span class="g g-Whitespace">     </span><span class="mi">75</span><span class="s2">     self.jac = fg[1]</span>
-<span class="g g-Whitespace">     </span><span class="mi">76</span><span class="s2">     self._value = fg[0]</span>
-
-<span class="nn">File ~/work/PyDDA/PyDDA/pydda/cost_functions/cost_functions.py:1033,</span> in <span class="ni">J_and_grad</span><span class="nt">(winds, parameters)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1027</span><span class="s2"> parameters._radial_eval_cache = {</span>
-<span class="g g-Whitespace">   </span><span class="mi">1028</span><span class="s2">     "source_winds": winds,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1029</span><span class="s2">     "cost": radial_cost,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1030</span><span class="s2">     "gradient": radial_gradient,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1031</span><span class="s2"> }</span>
-<span class="g g-Whitespace">   </span><span class="mi">1032</span><span class="s2"> try:</span>
-<span class="ne">-&gt; </span><span class="mi">1033</span><span class="s2">     return J_function(winds, parameters), grad_J(winds, parameters)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1034</span><span class="s2"> finally:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1035</span><span class="s2">     if previous_cache is None:</span>
-
-<span class="nn">File ~/work/PyDDA/PyDDA/pydda/cost_functions/cost_functions.py:777,</span> in <span class="ni">grad_J</span><span class="nt">(winds, parameters)</span>
-<span class="g g-Whitespace">    </span><span class="mi">761</span><span class="s2">     grad = _cost_functions_numpy.calculate_grad_radial_vel(</span>
-<span class="g g-Whitespace">    </span><span class="mi">762</span><span class="s2">         parameters.vrs,</span>
-<span class="g g-Whitespace">    </span><span class="mi">763</span><span class="s2">         parameters.els,</span>
-<span class="s2">   (...)    773         upper_bc_mask=parameters.upper_bc_mask,</span>
-<span class="g g-Whitespace">    </span><span class="mi">774</span><span class="s2">     )</span>
-<span class="g g-Whitespace">    </span><span class="mi">776</span><span class="s2"> if parameters.Cm &gt; 0:</span>
-<span class="ne">--&gt; </span><span class="mi">777</span><span class="s2">     grad += _cost_functions_numpy.calculate_mass_continuity_gradient(</span>
-<span class="g g-Whitespace">    </span><span class="mi">778</span><span class="s2">         winds[0],</span>
-<span class="g g-Whitespace">    </span><span class="mi">779</span><span class="s2">         winds[1],</span>
-<span class="g g-Whitespace">    </span><span class="mi">780</span><span class="s2">         winds[2],</span>
-<span class="g g-Whitespace">    </span><span class="mi">781</span><span class="s2">         parameters.z,</span>
-<span class="g g-Whitespace">    </span><span class="mi">782</span><span class="s2">         parameters.dx,</span>
-<span class="g g-Whitespace">    </span><span class="mi">783</span><span class="s2">         parameters.dy,</span>
-<span class="g g-Whitespace">    </span><span class="mi">784</span><span class="s2">         parameters.dz,</span>
-<span class="g g-Whitespace">    </span><span class="mi">785</span><span class="s2">         coeff=parameters.Cm,</span>
-<span class="g g-Whitespace">    </span><span class="mi">786</span><span class="s2">         upper_bc=parameters.upper_bc,</span>
-<span class="g g-Whitespace">    </span><span class="mi">787</span><span class="s2">         upper_bc_mask=parameters.upper_bc_mask,</span>
-<span class="g g-Whitespace">    </span><span class="mi">788</span><span class="s2">         lower_bc=parameters.lower_bc,</span>
-<span class="g g-Whitespace">    </span><span class="mi">789</span><span class="s2">         fluid=_fluid_mask(parameters),</span>
-<span class="g g-Whitespace">    </span><span class="mi">790</span><span class="s2">     )</span>
-<span class="g g-Whitespace">    </span><span class="mi">792</span><span class="s2"> if parameters.Cterrain &gt; 0:</span>
-<span class="g g-Whitespace">    </span><span class="mi">793</span><span class="s2">     grad += _cost_functions_numpy.calculate_terrain_gradient(</span>
-<span class="g g-Whitespace">    </span><span class="mi">794</span><span class="s2">         winds[0],</span>
-<span class="g g-Whitespace">    </span><span class="mi">795</span><span class="s2">         winds[1],</span>
-<span class="s2">   (...)    798         coeff=parameters.Cterrain,</span>
-<span class="g g-Whitespace">    </span><span class="mi">799</span><span class="s2">     )</span>
-
-<span class="nn">File ~/work/PyDDA/PyDDA/pydda/cost_functions/_cost_functions_numpy.py:695,</span> in <span class="ni">calculate_mass_continuity_gradient</span><span class="nt">(u, v, w, z, dx, dy, dz, coeff, anel, upper_bc, upper_bc_mask, lower_bc, fluid)</span>
-<span class="g g-Whitespace">    </span><span class="mi">647</span><span class="s2"> """</span>
-<span class="g g-Whitespace">    </span><span class="mi">648</span> <span class="n">Calculates</span> <span class="n">the</span> <span class="n">gradient</span> <span class="n">of</span> <span class="n">mass</span> <span class="n">continuity</span> <span class="n">cost</span> <span class="n">function</span><span class="o">.</span> <span class="n">This</span> <span class="ow">is</span> <span class="n">done</span> <span class="n">by</span>
-<span class="g g-Whitespace">    </span><span class="mi">649</span> <span class="n">taking</span> <span class="n">the</span> <span class="n">negative</span> <span class="n">gradient</span> <span class="n">of</span> <span class="n">the</span> <span class="n">divergence</span> <span class="n">of</span> <span class="n">the</span> <span class="n">wind</span> <span class="n">field</span><span class="o">.</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>    <span class="mi">692</span>     <span class="n">value</span> <span class="n">of</span> <span class="n">gradient</span> <span class="n">of</span> <span class="n">mass</span> <span class="n">continuity</span> <span class="n">cost</span> <span class="n">function</span>
-<span class="g g-Whitespace">    </span><span class="mi">693</span> <span class="s2">"""</span>
-<span class="g g-Whitespace">    </span><span class="mi">694</span><span class="s2"> dudx = np.gradient(u, dx, axis=2)</span>
-<span class="ne">--&gt; </span><span class="mi">695</span><span class="s2"> dvdy = np.gradient(v, dy, axis=1)</span>
-<span class="g g-Whitespace">    </span><span class="mi">696</span><span class="s2"> dwdz = np.gradient(w, dz, axis=0)</span>
-<span class="g g-Whitespace">    </span><span class="mi">697</span><span class="s2"> if anel == 1:</span>
-
-<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py:1350,</span> in <span class="ni">gradient</span><span class="nt">(f, axis, edge_order, *varargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1348</span><span class="s2"> dx_0 = ax_dx if uniform_spacing else ax_dx[0]</span>
-<span class="g g-Whitespace">   </span><span class="mi">1349</span><span class="s2"> # 1D equivalent -- out[0] = (f[1] - f[0]) / (x[1] - x[0])</span>
-<span class="ne">-&gt; </span><span class="mi">1350</span><span class="s2"> out[tuple(slice1)] = (f[tuple(slice2)] - f[tuple(slice3)]) / dx_0</span>
-<span class="g g-Whitespace">   </span><span class="mi">1352</span><span class="s2"> slice1[axis] = -1</span>
-<span class="g g-Whitespace">   </span><span class="mi">1353</span><span class="s2"> slice2[axis] = -1</span>
+<span class="nn">File ~/miniconda3/envs/pydda-docs/lib/python3.14/site-packages/scipy/optimize/_lbfgsb_py.py:412,</span> in <span class="ni">_minimize_lbfgsb</span><span class="nt">(fun, x0, args, jac, bounds, maxcor, ftol, gtol, eps, maxfun, maxiter, callback, maxls, finite_diff_rel_step, workers, **unknown_options)</span>
+<span class="g g-Whitespace">    </span><span class="mi">410</span><span class="s2"> g = g.astype(np.float64)</span>
+<span class="g g-Whitespace">    </span><span class="mi">411</span><span class="s2"> # x, f, g, wa, iwa, task, csave, lsave, isave, dsave = </span><span class="se">\</span>
+<span class="ne">--&gt; </span><span class="mi">412</span><span class="s2"> _lbfgsb.setulb(m, x, low_bnd, upper_bnd, nbd, f, g, factr, pgtol, wa,</span>
+<span class="g g-Whitespace">    </span><span class="mi">413</span><span class="s2">                iwa, task, lsave, isave, dsave, maxls, ln_task)</span>
+<span class="g g-Whitespace">    </span><span class="mi">415</span><span class="s2"> if task[0] == 3:</span>
+<span class="g g-Whitespace">    </span><span class="mi">416</span><span class="s2">     # The minimization routine wants f and g at the current x.</span>
+<span class="g g-Whitespace">    </span><span class="mi">417</span><span class="s2">     # Note that interruptions due to maxfun are postponed</span>
+<span class="g g-Whitespace">    </span><span class="mi">418</span><span class="s2">     # until the completion of the current minimization iteration.</span>
+<span class="g g-Whitespace">    </span><span class="mi">419</span><span class="s2">     # Overwrite f and g:</span>
+<span class="g g-Whitespace">    </span><span class="mi">420</span><span class="s2">     f, g = func_and_grad(x)</span>
 
 <span class="ne">KeyboardInterrupt</span>: 
 </pre></div>
@@ -804,8 +721,8 @@ The max of w_init is 0.0
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -838,7 +755,7 @@ The max of w_init is 0.0
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

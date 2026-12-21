@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**18:45.278** total execution time for 5 files **from all galleries**:
+**11:43.548** total execution time for 5 files **from all galleries**:
 
 .. container::
 
@@ -33,16 +33,16 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_source_auto_examples_plot_grid_nesting_example.py` (``../../examples/plot_grid_nesting_example.py``)
-     - 08:56.223
+     - 06:02.254
      - 0.0
    * - :ref:`sphx_glr_source_auto_examples_plot_hurricane_florence.py` (``../../examples/plot_hurricane_florence.py``)
-     - 06:55.128
+     - 03:40.374
      - 0.0
    * - :ref:`sphx_glr_source_auto_examples_plot_sydney_tornado.py` (``../../examples/plot_sydney_tornado.py``)
-     - 02:03.255
+     - 01:26.993
      - 0.0
    * - :ref:`sphx_glr_source_auto_examples_plot_examples.py` (``../../examples/plot_examples.py``)
-     - 00:50.671
+     - 00:33.926
      - 0.0
    * - :ref:`sphx_glr_source_auto_examples_plot_denver_hail_terrain.py` (``../../examples/plot_denver_hail_terrain.py``)
      - 00:00.002
