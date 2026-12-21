@@ -6,7 +6,7 @@ import pyart
 import time
 
 from datetime import datetime, timedelta
-from six import StringIO
+from io import StringIO
 
 try:
     from urllib.request import urlopen

@@ -4,7 +4,6 @@ arm_pyart
 cartopy
 wheels
 pandas
-six
 pooch
 cmweather
 cdsapi
