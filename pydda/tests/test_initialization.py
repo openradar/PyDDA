@@ -6,6 +6,10 @@ Created on Tue Jul 24 14:50:58 2018
 @author: rjackson
 """
 
+import io
+import json
+import warnings
+
 import pydda
 import pyart
 import numpy as np
@@ -174,20 +178,96 @@ def test_iem_idw_raises_when_no_data():
         pydda.initialization.make_initialization_from_iem_obs(Grid, [])
 
 
-def test_get_iem_data():
+IEM_TEST_SITES = ["P28", "WLD", "WDG", "SWO", "END"]
+
+
+def _make_iem_test_grid():
     Grid = pyart.testing.make_empty_grid(
         (20, 20, 20), ((0, 100000.0), (-100000.0, 100000.0), (-100000.0, 100000.0))
     )
     fdata3 = np.zeros((20, 20, 20))
     Grid.add_field("zero_field", {"data": fdata3, "_FillValue": -9999.0})
-    Grid = pydda.io.read_from_pyart_grid(Grid)
-    station_obs = pydda.constraints.get_iem_obs(Grid)
+    return pydda.io.read_from_pyart_grid(Grid)
+
+
+def _mock_iem(monkeypatch, Grid):
+    """
+    Replace the network access in pydda.constraints.station_data with canned
+    Iowa Mesonet responses: one AWOS network holding the test sites inside the
+    Grid, a westerly 10 kt wind at each site, and empty responses elsewhere.
+    """
+    station_data = pydda.constraints.station_data
+    lon = Grid["point_longitude"].values
+    lat = Grid["point_latitude"].values
+    fractions = np.linspace(0.2, 0.8, len(IEM_TEST_SITES))
+
+    def fake_urlopen(uri, *args, **kwargs):
+        features = []
+        if "/AWOS.geojson" in uri:
+            for sid, f in zip(IEM_TEST_SITES, fractions):
+                features.append(
+                    {
+                        "geometry": {
+                            "coordinates": [
+                                float(lon.min() + f * (lon.max() - lon.min())),
+                                float(lat.min() + f * (lat.max() - lat.min())),
+                            ]
+                        },
+                        "properties": {"sid": sid, "elevation": 100.0},
+                    }
+                )
+        return io.BytesIO(json.dumps({"features": features}).encode("utf-8"))
+
+    def fake_download(uri):
+        sid = uri.split("station=")[-1]
+        f = fractions[IEM_TEST_SITES.index(sid)]
+        site_lon = lon.min() + f * (lon.max() - lon.min())
+        site_lat = lat.min() + f * (lat.max() - lat.min())
+        # The real service returns 5 comment lines before the CSV header.
+        return (
+            "#DEBUG: mock\n#DEBUG: mock\n#DEBUG: mock\n#DEBUG: mock\n#DEBUG: mock\n"
+            "station,valid,lon,lat,elevation,drct,sknt\n"
+            "%s,2011-05-20 08:00,%f,%f,100.0,270.0,10.0\n" % (sid, site_lon, site_lat)
+        )
+
+    monkeypatch.setattr(station_data, "urlopen", fake_urlopen)
+    monkeypatch.setattr(station_data, "_download_data", fake_download)
+
+
+def _check_iem_obs(station_obs):
     names = [x["site_id"] for x in station_obs]
-    assert "P28" in names
-    assert "WLD" in names
-    assert "WDG" in names
-    assert "SWO" in names
-    assert "END" in names
+    for site in IEM_TEST_SITES:
+        assert site in names
+
+
+def test_get_iem_data_mocked(monkeypatch):
+    """Station retrieval and wind conversion with no network access."""
+    Grid = _make_iem_test_grid()
+    _mock_iem(monkeypatch, Grid)
+    station_obs = pydda.constraints.get_iem_obs(Grid)
+    _check_iem_obs(station_obs)
+    assert len(station_obs) == len(IEM_TEST_SITES)
+    for obs in station_obs:
+        # Wind from 270 degrees at 10 kt blows towards the east.
+        assert np.isclose(obs["u"], 10.0 * 0.514444)
+        assert np.isclose(obs["v"], 0.0, atol=1e-6)
+        assert np.isclose(obs["z"], 100.0 - Grid["origin_altitude"].values[0])
+
+
+def test_get_iem_data(monkeypatch):
+    """
+    Query the live Iowa Mesonet. If the service cannot be reached (outage or
+    no network on the CI runner), fall back to canned responses so that the
+    test still exercises the retrieval code.
+    """
+    Grid = _make_iem_test_grid()
+    try:
+        station_obs = pydda.constraints.get_iem_obs(Grid)
+    except OSError as exp:  # urllib.error.URLError is an OSError
+        warnings.warn("Iowa Mesonet unreachable (%s), using mock data" % exp)
+        _mock_iem(monkeypatch, Grid)
+        station_obs = pydda.constraints.get_iem_obs(Grid)
+    _check_iem_obs(station_obs)
 
 
 def test_hrrr_data():
