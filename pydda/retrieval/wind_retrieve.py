@@ -67,12 +67,59 @@ from ..cost_functions import (
     calculate_fall_speed,
     calculate_echo_top_mask,
 )
-from copy import deepcopy
+from copy import copy, deepcopy
 from .angles import add_azimuth_as_field, add_elevation_as_field
 
 _wprevmax = np.empty(0)
 _wcurrmax = np.empty(0)
 iterations = 0
+
+
+def _make_jax_loss_and_gradient(parameters):
+    """
+    Build a JAX objective that takes the grid data as an explicit argument.
+
+    Closing over ``parameters`` would make ``jax.jit`` embed every large array
+    (radial velocities, weights, model fields, terrain, ...) in the compiled
+    program as a constant, which slows compilation considerably. Instead the
+    numpy arrays held by ``parameters`` are collected into a pytree that is
+    passed to the jitted function, and only scalars and flags stay static.
+
+    Returns
+    -------
+    loss_and_gradient: callable
+        ``loss_and_gradient(x, data) -> (loss, {"winds": gradient})`` where
+        ``x`` is ``{"winds": flat_winds}``.
+    data: dict
+        Pytree of jax arrays to pass as ``data``.
+    """
+    data = {}
+    static = {}
+    for name, value in vars(parameters).items():
+        if name == "point_list" or value is None:
+            continue
+        leaves, treedef = jax.tree_util.tree_flatten(value)
+        is_array = [isinstance(leaf, np.ndarray) for leaf in leaves]
+        if not any(is_array):
+            continue
+        data[name] = [jnp.asarray(leaf) for leaf, a in zip(leaves, is_array) if a]
+        static[name] = (treedef, leaves, is_array)
+
+    def loss_and_gradient(x, data):
+        traced = copy(parameters)
+        for name, (treedef, leaves, is_array) in static.items():
+            arrays = iter(data[name])
+            setattr(
+                traced,
+                name,
+                treedef.unflatten(
+                    [next(arrays) if a else leaf for leaf, a in zip(leaves, is_array)]
+                ),
+            )
+        x_loss, x_gradient = J_and_grad(x["winds"], traced)
+        return x_loss, {"winds": x_gradient}
+
+    return loss_and_gradient, data
 
 
 def _precompute_point_weights(x, y, z, points, roi, engine):
@@ -795,34 +842,30 @@ def _get_dd_wind_field_scipy(
                 callback=_vert_velocity_callback,
             )
         else:
-
-            def loss_and_gradient(x):
-                x_loss, x_gradient = J_and_grad(x["winds"], parameters)
-                return x_loss, {"winds": x_gradient}
+            loss_and_gradient, jax_data = _make_jax_loss_and_gradient(parameters)
 
             bounds = (
                 {"winds": -max_wind_mag * jnp.ones(winds.shape)},
                 {"winds": max_wind_mag * jnp.ones(winds.shape)},
             )
             winds = jnp.array(winds)
-            # JIT-compile the cost function explicitly so the compilation
-            # delay is isolated and visible before the solver loop starts.
-            loss_and_gradient = jax.jit(loss_and_gradient)
-            print("Compiling JAX cost functions...")
-            loss_and_gradient({"winds": winds})
-            print("Compilation complete.")
+            # The solver jit-compiles the whole L-BFGS-B iteration (cost
+            # function included), so the first iteration includes the XLA
+            # compilation time. The grid data is passed as an argument rather
+            # than closed over, so it is not embedded in the compiled program.
+            print("Running JAX L-BFGS-B (first iteration includes compilation)...")
             solver = jaxopt.LBFGSB(
                 loss_and_gradient,
                 True,
                 has_aux=False,
                 maxiter=max_iterations,
                 tol=tolerance,
-                jit=False,
+                jit=True,
                 implicit_diff=False,
                 verbose=True,
             )
             winds = {"winds": winds}
-            winds, state = solver.run(winds, bounds=bounds)
+            winds, state = solver.run(winds, bounds, jax_data)
             winds = [np.asanyarray(winds["winds"])]
 
         winds = np.reshape(
